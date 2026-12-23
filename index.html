@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuidar+</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{font-family:Arial;background:#f1f8f3;color:#183b2a;margin:0;padding:25px}
+main{max-width:430px;margin:30px auto}
+.card{background:white;padding:25px;border-radius:18px}
+h1{text-align:center;color:#16834a;font-size:36px}
+p{text-align:center}
+input,button{box-sizing:border-box;width:100%;padding:14px;margin:8px 0;border-radius:9px;font-size:16px}
+input{border:1px solid #ccc}
+button{background:#16834a;color:white;border:0;font-weight:bold}
+#status{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<div class="card">
+<h1>Cuidar+</h1>
+<p>Conectando quem precisa de cuidado a quem sabe cuidar.</p>
+<input id="email" type="email" placeholder="Seu e-mail">
+<input id="password" type="password" placeholder="Sua senha">
+<button onclick="cadastrar()">Criar minha conta</button>
+<button onclick="entrar()">Entrar</button>
+<p id="status"></p>
+</div>
+</main>
+<script>
+const cliente = supabase.createClient(
+"https://kfbehttueqxveejlnehn.supabase.co",
+"sb_publishable_VrHPesvoe7yf0EpWrlMngQ_PlMUxVag"
+);
+
+async function cadastrar(){
+const email=document.getElementById("email").value;
+const password=document.getElementById("password").value;
+const {data,error}=await cliente.auth.signUp({email,password});
+document.getElementById("status").textContent=error?error.message:"Cadastro iniciado! Confira seu e-mail.";
+}
+
+async function entrar(){
+const email=document.getElementById("email").value;
+const password=document.getElementById("password").value;
+const {data,error}=await cliente.auth.signInWithPassword({email,password});
+document.getElementById("status").textContent=error?error.message:"Login realizado com sucesso!";
+}
+</script>
+</body>
+</html>
