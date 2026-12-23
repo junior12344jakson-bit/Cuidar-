@@ -9,195 +9,70 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root {
-  --green:#14734f;
-  --green-dark:#0b4c35;
-  --green-soft:#e9f5ed;
-  --orange:#ed812d;
-  --orange-dark:#bd5818;
-  --orange-soft:#fff0e4;
-  --ink:#1d2b24;
-  --muted:#68766e;
-  --line:#e5ebe7;
-  --background:#f3f6f4;
-  --white:#fff;
-  --shadow:0 18px 45px rgba(22,54,37,.10);
+:root{
+--green:#14734f;--green-dark:#0b4c35;--green-soft:#e9f5ed;
+--orange:#ed812d;--orange-dark:#bd5818;--orange-soft:#fff0e4;
+--ink:#1d2b24;--muted:#68766e;--line:#e5ebe7;
+--background:#f3f6f4;--white:#fff;
+--shadow:0 18px 45px rgba(22,54,37,.10)
 }
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Inter,Arial,sans-serif;
-  color:var(--ink);
-  background:var(--background);
-  min-height:100vh;
-}
+body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:var(--background);min-height:100vh}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-
-header{
-  color:white;
-  background:linear-gradient(115deg,#0a4933,#14734f 65%,#21865c);
-  padding:19px 5%;
-  box-shadow:0 7px 24px rgba(8,52,34,.18);
-}
-.header-inner{
-  max-width:1160px;
-  margin:auto;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:18px;
-}
+header{color:white;background:linear-gradient(115deg,#0a4933,#14734f 65%,#21865c);padding:19px 5%;box-shadow:0 7px 24px rgba(8,52,34,.18)}
+.header-inner{max-width:1160px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:18px}
 .brand{display:flex;align-items:center;gap:13px}
-.brand-icon{
-  width:51px;height:51px;border-radius:17px;
-  display:grid;place-items:center;
-  background:rgba(255,255,255,.16);
-  border:1px solid rgba(255,255,255,.24);
-  font-size:29px;font-weight:900;
-}
+.brand-icon{width:51px;height:51px;border-radius:17px;display:grid;place-items:center;background:#ffffff29;border:1px solid #ffffff3d;font-size:29px;font-weight:900}
 .brand-name{font-size:27px;font-weight:900;letter-spacing:-1px}
 .brand-subtitle{font-size:11px;opacity:.85;margin-top:3px;letter-spacing:.5px}
-.header-message{
-  font-size:13px;font-weight:600;
-  color:#e7f5eb;
-}
+.header-message{font-size:13px;font-weight:600;color:#e7f5eb}
 main{max-width:1160px;margin:34px auto;padding:0 20px 55px}
-
-.hero{
-  position:relative;overflow:hidden;
-  border-radius:28px;
-  padding:42px;
-  color:white;
-  background:linear-gradient(115deg,#103f30,#176c4b 60%,#23875c);
-  box-shadow:0 20px 48px rgba(12,70,45,.19);
-}
-.hero:before,.hero:after{
-  content:"";position:absolute;border-radius:50%;
-  background:rgba(255,255,255,.055);pointer-events:none;
-}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:42px;color:white;background:linear-gradient(115deg,#103f30,#176c4b 60%,#23875c);box-shadow:0 20px 48px #0c462f30}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#ffffff0e;pointer-events:none}
 .hero:before{width:330px;height:330px;right:-80px;top:-150px}
 .hero:after{width:220px;height:220px;right:160px;bottom:-170px}
 .hero-content{position:relative;z-index:1;max-width:720px}
-.hero-label{
-  display:inline-block;
-  padding:8px 13px;border-radius:30px;
-  background:rgba(255,255,255,.13);
-  border:1px solid rgba(255,255,255,.18);
-  font-size:12px;font-weight:800;letter-spacing:.5px;
-}
-.hero h2{
-  max-width:700px;
-  font-size:clamp(31px,5vw,49px);
-  line-height:1.08;letter-spacing:-1.5px;
-  margin:20px 0 15px;
-}
-.hero p{
-  max-width:650px;margin:0;
-  color:#e0eee5;font-size:16px;line-height:1.75;
-}
-.hero-bottom{
-  display:flex;gap:22px;flex-wrap:wrap;
-  margin-top:25px;color:#e7f5eb;font-size:12px;font-weight:700;
-}
-.hero-bottom span{display:flex;align-items:center;gap:7px}
-
+.hero-label{display:inline-block;padding:8px 13px;border-radius:30px;background:#ffffff21;border:1px solid #ffffff2e;font-size:12px;font-weight:800;letter-spacing:.5px}
+.hero h2{max-width:700px;font-size:clamp(31px,5vw,49px);line-height:1.08;letter-spacing:-1.5px;margin:20px 0 15px}
+.hero p{max-width:650px;margin:0;color:#e0eee5;font-size:16px;line-height:1.75}
+.hero-bottom{display:flex;gap:22px;flex-wrap:wrap;margin-top:25px;color:#e7f5eb;font-size:12px;font-weight:700}
 .section{margin-top:27px}
-.panel{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:24px;
-  padding:30px;
-  box-shadow:var(--shadow);
-}
+.panel{background:white;border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:var(--shadow)}
 .section-heading{margin-bottom:23px}
-.eyebrow{
-  color:var(--green);font-size:11px;font-weight:900;
-  text-transform:uppercase;letter-spacing:1.2px;
-}
+.eyebrow{color:var(--green);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:1.2px}
 .section-heading h2{font-size:27px;margin:8px 0}
 .section-heading p{color:var(--muted);line-height:1.6;margin:0}
-
 .role-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.role-card{
-  position:relative;overflow:hidden;
-  display:block;width:100%;text-align:left;
-  border:1px solid var(--line);
-  border-radius:23px;padding:27px;
-  min-height:225px;background:white;
-  box-shadow:0 9px 25px rgba(20,50,34,.07);
-  transition:transform .2s,box-shadow .2s;
-}
-.role-card:hover{
-  transform:translateY(-5px);
-  box-shadow:0 18px 35px rgba(20,50,34,.13);
-}
+.role-card{position:relative;overflow:hidden;display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:23px;padding:27px;min-height:210px;background:white;box-shadow:0 9px 25px #14322212;transition:transform .2s,box-shadow .2s}
+.role-card:hover{transform:translateY(-4px);box-shadow:0 18px 35px #14322221}
 .role-card.family{border-top:6px solid var(--green)}
 .role-card.caregiver{border-top:6px solid var(--orange)}
-.role-icon{
-  width:58px;height:58px;border-radius:18px;
-  display:grid;place-items:center;font-size:29px;
-  margin-bottom:17px;
-}
+.role-icon{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:29px;margin-bottom:17px}
 .family .role-icon{background:var(--green-soft)}
 .caregiver .role-icon{background:var(--orange-soft)}
 .role-card h3{font-size:23px;margin:0 0 9px}
 .role-card p{font-size:14px;line-height:1.65;color:var(--muted);margin:0 0 19px}
-.role-action{
-  display:inline-flex;align-items:center;gap:9px;
-  font-size:14px;font-weight:900;
-}
+.role-action{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:900}
 .family .role-action{color:var(--green)}
 .caregiver .role-action{color:var(--orange-dark)}
-.role-card:after{
-  content:"";position:absolute;width:120px;height:120px;
-  border-radius:50%;right:-48px;bottom:-62px;opacity:.5;
-}
-.family:after{background:var(--green-soft)}
-.caregiver:after{background:var(--orange-soft)}
-
-.trust-row{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:14px;margin-top:20px;
-}
-.trust-item{
-  background:#fff;border:1px solid var(--line);
-  border-radius:17px;padding:17px;
-  display:flex;align-items:center;gap:12px;
-}
-.trust-icon{
-  width:39px;height:39px;border-radius:13px;
-  background:#eef5f0;display:grid;place-items:center;font-size:19px;
-}
+.trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.trust-item{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px;display:flex;align-items:center;gap:12px}
+.trust-icon{width:39px;height:39px;border-radius:13px;background:#eef5f0;display:grid;place-items:center;font-size:19px}
 .trust-item strong{font-size:12px;display:block}
 .trust-item small{font-size:11px;color:var(--muted);display:block;margin-top:4px}
-
 .form-panel{max-width:760px;margin-left:auto;margin-right:auto}
 .form-title{font-size:26px;margin:0 0 8px}
 .form-description{color:var(--muted);line-height:1.6;margin:0 0 23px}
 .field{margin-bottom:16px}
 label{display:block;font-weight:800;font-size:13px;margin-bottom:8px}
-input,textarea,select{
-  width:100%;padding:14px 15px;
-  border:1px solid #dce5df;border-radius:13px;
-  outline:none;background:white;color:var(--ink);
-  transition:.2s;
-}
-input:focus,textarea:focus,select:focus{
-  border-color:var(--green);
-  box-shadow:0 0 0 3px rgba(20,115,79,.10);
-}
+input,textarea,select{width:100%;padding:14px 15px;border:1px solid #dce5df;border-radius:13px;outline:none;background:white;color:var(--ink);transition:.2s}
+input:focus,textarea:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #14734f1a}
 textarea{min-height:105px;resize:vertical}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
 .full{grid-column:1/-1}
-
-.btn{
-  border:0;border-radius:13px;padding:14px 20px;
-  font-weight:850;display:inline-flex;
-  align-items:center;justify-content:center;gap:8px;
-  transition:.2s;
-}
+.btn{border:0;border-radius:13px;padding:14px 20px;font-weight:850;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
 .btn:hover{transform:translateY(-1px);filter:brightness(.97)}
 .btn:disabled{opacity:.6;cursor:wait;transform:none}
 .btn-green{background:var(--green);color:white}
@@ -205,74 +80,38 @@ textarea{min-height:105px;resize:vertical}
 .btn-light{background:#edf2ee;color:#34443a}
 .btn-wide{width:100%}
 .actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:10px}
-
-.notice{
-  display:none;padding:14px 16px;
-  border-radius:13px;margin:15px 0;
-  font-size:13px;line-height:1.5;
-}
+.notice{display:none;padding:14px 16px;border-radius:13px;margin:15px 0;font-size:13px;line-height:1.5}
 .notice.show{display:block}
 .notice.error{background:#fff0ee;color:#a52c21}
 .notice.success{background:#eaf7ef;color:#17633e}
 .switch-line{text-align:center;margin-top:19px;color:var(--muted);font-size:14px}
-.link-btn{border:0;background:none;color:var(--green);font-weight:900;padding:5px}
-
-.area-banner{
-  padding:23px;border-radius:19px;margin-bottom:22px;
-  display:flex;align-items:center;gap:16px;
-}
+.area-banner{padding:23px;border-radius:19px;margin-bottom:22px;display:flex;align-items:center;gap:16px}
 .area-banner.green{background:var(--green-soft);color:var(--green-dark)}
 .area-banner.orange{background:var(--orange-soft);color:var(--orange-dark)}
-.area-banner .emoji{
-  width:55px;height:55px;border-radius:17px;
-  display:grid;place-items:center;background:#ffffffb8;font-size:28px;
-}
+.area-banner .emoji{width:55px;height:55px;border-radius:17px;display:grid;place-items:center;background:#ffffffb8;font-size:28px}
 .area-banner h2{font-size:23px;margin:0 0 6px}
 .area-banner p{font-size:13px;line-height:1.5;margin:0;opacity:.85}
-
-.topline{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:15px;flex-wrap:wrap;margin-bottom:20px;
-}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:20px}
 .topline h2{font-size:27px;margin:8px 0 0}
-.pill{
-  display:inline-block;padding:7px 12px;border-radius:30px;
-  background:#eaf4ed;color:var(--green);
-  font-size:11px;font-weight:900;
-}
-.result-card{
-  border:1px solid var(--line);border-radius:17px;
-  padding:19px;margin-top:13px;background:white;
-  box-shadow:0 5px 17px rgba(20,50,34,.04);
-}
+.pill{display:inline-block;padding:7px 12px;border-radius:30px;background:#eaf4ed;color:var(--green);font-size:11px;font-weight:900}
+.result-card{border:1px solid var(--line);border-radius:17px;padding:19px;margin-top:13px;background:white;box-shadow:0 5px 17px #1432220a}
 .result-card h3{margin:0 0 8px;font-size:18px}
 .result-card p{margin:6px 0;color:var(--muted);font-size:13px;line-height:1.55}
-.empty{
-  text-align:center;padding:28px;border-radius:16px;
-  background:#f7faf8;border:1px dashed #cad8ce;
-  color:var(--muted);line-height:1.6;
-}
-footer{
-  padding:25px 15px;text-align:center;
-  color:#87938b;font-size:12px;
-}
+.empty{text-align:center;padding:28px;border-radius:16px;background:#f7faf8;border:1px dashed #cad8ce;color:var(--muted);line-height:1.6}
+.extra-fields{background:#fff8f2;border:1px solid #f6d8c1;padding:20px;border-radius:18px;margin:22px 0}
+.extra-fields h3{margin:0 0 7px;color:var(--orange-dark);font-size:18px}
+.extra-fields p{font-size:13px;color:var(--muted);margin:0 0 17px;line-height:1.5}
+footer{padding:25px 15px;text-align:center;color:#87938b;font-size:12px}
 @media(max-width:700px){
-  header{padding:16px 18px}
-  .header-message{display:none}
-  .brand-icon{width:45px;height:45px}
-  .brand-name{font-size:24px}
-  main{margin:20px auto;padding:0 14px 40px}
-  .hero{padding:28px 23px;border-radius:22px}
-  .hero h2{font-size:34px}
-  .hero p{font-size:14px}
-  .panel{padding:21px;border-radius:20px}
-  .role-grid,.trust-row,.form-grid{grid-template-columns:1fr}
-  .full{grid-column:auto}
-  .role-card{min-height:0;padding:23px}
-  .trust-item{padding:14px}
-  .area-banner{padding:17px}
-  .area-banner h2{font-size:20px}
-  .topline h2{font-size:23px}
+header{padding:16px 18px}.header-message{display:none}
+.brand-icon{width:45px;height:45px}.brand-name{font-size:24px}
+main{margin:20px auto;padding:0 14px 40px}
+.hero{padding:28px 23px;border-radius:22px}.hero h2{font-size:34px}.hero p{font-size:14px}
+.panel{padding:21px;border-radius:20px}
+.role-grid,.trust-row,.form-grid{grid-template-columns:1fr}
+.full{grid-column:auto}.role-card{min-height:0;padding:23px}
+.trust-item{padding:14px}.area-banner{padding:17px}
+.area-banner h2{font-size:20px}.topline h2{font-size:23px}
 }
 </style>
 </head>
@@ -292,252 +131,199 @@ footer{
 </header>
 
 <main>
-  <section id="landing">
-    <div class="hero">
-      <div class="hero-content">
-        <span class="hero-label">BEM-VINDO AO CUIDAR+</span>
-        <h2>Cuidado que aproxima pessoas e transforma vidas.</h2>
-        <p>Encontre apoio para quem você ama ou apresente seu trabalho para famílias que precisam de cuidado. Aqui, pessoas se conectam para fazer a diferença.</p>
-        <div class="hero-bottom">
-          <span>✓ Conexões</span>
-          <span>✓ Cuidado</span>
-          <span>✓ Oportunidades</span>
-        </div>
-      </div>
+<section id="landing">
+  <div class="hero">
+    <div class="hero-content">
+      <span class="hero-label">BEM-VINDO AO CUIDAR+</span>
+      <h2>Cuidado que aproxima pessoas e transforma vidas.</h2>
+      <p>Encontre apoio para quem você ama ou apresente seu trabalho para famílias que precisam de cuidado. Aqui, pessoas se conectam para fazer a diferença.</p>
+      <div class="hero-bottom"><span>✓ Conexões</span><span>✓ Cuidado</span><span>✓ Oportunidades</span></div>
     </div>
+  </div>
 
-    <section class="section panel">
-      <div class="section-heading">
-        <span class="eyebrow">COMO DESEJA CONTINUAR?</span>
-        <h2>Escolha seu caminho</h2>
-        <p>Selecione a opção que combina com o que você procura no Cuidar+.</p>
-      </div>
-
-      <div class="role-grid">
-        <button type="button" class="role-card family" id="landingFamily">
-          <div class="role-icon">💚</div>
-          <h3>Sou familiar</h3>
-          <p>Preciso encontrar um cuidador para alguém especial da minha família.</p>
-          <span class="role-action">Encontrar cuidadores <span>→</span></span>
-        </button>
-
-        <button type="button" class="role-card caregiver" id="landingCaregiver">
-          <div class="role-icon">🧡</div>
-          <h3>Sou cuidador(a)</h3>
-          <p>Quero apresentar minha experiência e encontrar oportunidades de trabalho.</p>
-          <span class="role-action">Meu perfil profissional <span>→</span></span>
-        </button>
-      </div>
-    </section>
-
-    <div class="trust-row">
-      <div class="trust-item">
-        <div class="trust-icon">🤝</div>
-        <div><strong>Conexões humanas</strong><small>Pessoas aproximando pessoas</small></div>
-      </div>
-      <div class="trust-item">
-        <div class="trust-icon">💚</div>
-        <div><strong>Cuidado e atenção</strong><small>O carinho faz a diferença</small></div>
-      </div>
-      <div class="trust-item">
-        <div class="trust-icon">🌱</div>
-        <div><strong>Novas oportunidades</strong><small>Um espaço para crescer</small></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="login" class="section panel form-panel hidden">
-    <span class="eyebrow">SUA CONTA</span>
-    <h2 class="form-title">Que bom ter você aqui!</h2>
-    <p class="form-description">Entre com seus dados para continuar no Cuidar+.</p>
-    <div id="authNotice" class="notice"></div>
-    <div class="field">
-      <label for="email">E-mail</label>
-      <input id="email" type="email" placeholder="seuemail@exemplo.com" autocomplete="email">
-    </div>
-    <div class="field">
-      <label for="password">Senha</label>
-      <input id="password" type="password" placeholder="Digite sua senha" autocomplete="current-password">
-    </div>
-    <div class="actions">
-      <button class="btn btn-green btn-wide" id="loginBtn" type="button">Entrar na minha conta</button>
-      <button class="btn btn-light btn-wide" id="openSignup" type="button">Criar minha conta</button>
-      <button class="btn btn-light btn-wide" id="backLandingLogin" type="button">Voltar ao início</button>
-    </div>
-  </section>
-
-  <section id="signup" class="section panel form-panel hidden">
-    <span class="eyebrow">NOVO CADASTRO</span>
-    <h2 class="form-title">Faça parte do Cuidar+</h2>
-    <p class="form-description">Preencha seus dados e escolha como deseja utilizar a plataforma.</p>
-    <div id="signupNotice" class="notice"></div>
-
-    <div class="field">
-      <label for="signupName">Nome completo</label>
-      <input id="signupName" type="text" placeholder="Seu nome">
-    </div>
-    <div class="field">
-      <label for="signupPhone">Telefone / WhatsApp</label>
-      <input id="signupPhone" type="tel" placeholder="(00) 00000-0000">
-    </div>
-    <div class="field">
-      <label for="signupEmail">E-mail</label>
-      <input id="signupEmail" type="email" placeholder="seuemail@exemplo.com">
-    </div>
-    <div class="field">
-      <label for="signupPassword">Crie uma senha</label>
-      <input id="signupPassword" type="password" placeholder="Mínimo de 6 caracteres">
-    </div>
-
-    <div class="section-heading" style="margin-top:24px">
-      <span class="eyebrow">ESCOLHA UMA OPÇÃO</span>
-      <h2 style="font-size:21px">Como você deseja participar?</h2>
+  <section class="section panel">
+    <div class="section-heading">
+      <span class="eyebrow">COMO DESEJA CONTINUAR?</span>
+      <h2>Escolha seu caminho</h2>
+      <p>Selecione a opção que combina com o que você procura no Cuidar+.</p>
     </div>
     <div class="role-grid">
-      <button type="button" class="role-card family" id="chooseFamily">
-        <div class="role-icon">💚</div>
-        <h3>Sou familiar</h3>
-        <p>Quero encontrar cuidadores.</p>
-        <span class="role-action">Selecionar familiar →</span>
+      <button type="button" class="role-card family" id="landingFamily">
+        <div class="role-icon">💚</div><h3>Sou familiar</h3>
+        <p>Preciso encontrar um cuidador para alguém especial da minha família.</p>
+        <span class="role-action">Encontrar cuidadores →</span>
       </button>
-      <button type="button" class="role-card caregiver" id="chooseCaregiver">
-        <div class="role-icon">🧡</div>
-        <h3>Sou cuidador(a)</h3>
-        <p>Quero divulgar meu perfil.</p>
-        <span class="role-action">Selecionar cuidador(a) →</span>
+      <button type="button" class="role-card caregiver" id="landingCaregiver">
+        <div class="role-icon">🧡</div><h3>Sou cuidador(a)</h3>
+        <p>Quero apresentar minha experiência e encontrar oportunidades de trabalho.</p>
+        <span class="role-action">Meu perfil profissional →</span>
       </button>
     </div>
-    <input type="hidden" id="signupType">
-
-    <div class="actions" style="margin-top:22px">
-      <button class="btn btn-green btn-wide" id="createAccountBtn" type="button">Finalizar cadastro</button>
-      <button class="btn btn-light btn-wide" id="backLogin" type="button">Já tenho uma conta</button>
-    </div>
   </section>
 
-  <section id="home" class="section hidden">
-    <div class="topline">
-      <div>
-        <span class="pill">ÁREA DO USUÁRIO</span>
-        <h2 id="welcomeTitle">Olá!</h2>
-      </div>
-      <button class="btn btn-light" id="logoutBtn" type="button">Sair da conta</button>
-    </div>
+  <div class="trust-row">
+    <div class="trust-item"><div class="trust-icon">🤝</div><div><strong>Conexões humanas</strong><small>Pessoas aproximando pessoas</small></div></div>
+    <div class="trust-item"><div class="trust-icon">💚</div><div><strong>Cuidado e atenção</strong><small>O carinho faz a diferença</small></div></div>
+    <div class="trust-item"><div class="trust-icon">🌱</div><div><strong>Novas oportunidades</strong><small>Um espaço para crescer</small></div></div>
+  </div>
+</section>
 
-    <div id="homeFamily" class="panel hidden">
-      <div class="area-banner green">
-        <div class="emoji">💚</div>
-        <div><h2>Área da família</h2><p>Encontre pessoas preparadas para oferecer cuidado e atenção.</p></div>
-      </div>
-      <button class="btn btn-green btn-wide" id="goSearch" type="button">Encontrar cuidadores</button>
-    </div>
+<section id="login" class="section panel form-panel hidden">
+  <span class="eyebrow">SUA CONTA</span>
+  <h2 class="form-title">Que bom ter você aqui!</h2>
+  <p class="form-description">Entre com seus dados para continuar no Cuidar+.</p>
+  <div id="authNotice" class="notice"></div>
+  <div class="field"><label for="email">E-mail</label><input id="email" type="email" placeholder="seuemail@exemplo.com" autocomplete="email"></div>
+  <div class="field"><label for="password">Senha</label><input id="password" type="password" placeholder="Digite sua senha" autocomplete="current-password"></div>
+  <div class="actions">
+    <button class="btn btn-green btn-wide" id="loginBtn" type="button">Entrar na minha conta</button>
+    <button class="btn btn-light btn-wide" id="openSignup" type="button">Criar minha conta</button>
+    <button class="btn btn-light btn-wide" id="backLandingLogin" type="button">Voltar ao início</button>
+  </div>
+</section>
 
-    <div id="homeCaregiver" class="panel hidden">
-      <div class="area-banner orange">
-        <div class="emoji">🧡</div>
-        <div><h2>Área do cuidador</h2><p>Apresente sua experiência e encontre oportunidades.</p></div>
-      </div>
-      <button class="btn btn-orange btn-wide" id="goProfile" type="button">Meu perfil profissional</button>
-    </div>
+<section id="signup" class="section panel form-panel hidden">
+  <span class="eyebrow">NOVO CADASTRO</span>
+  <h2 class="form-title">Faça parte do Cuidar+</h2>
+  <p class="form-description">Preencha seus dados e escolha como deseja utilizar a plataforma.</p>
+  <div id="signupNotice" class="notice"></div>
 
-    <div id="homeBoth" class="panel hidden">
-      <div class="section-heading">
-        <h2>Escolha sua área</h2>
-        <p>Selecione como deseja continuar.</p>
-      </div>
-      <div class="role-grid">
-        <button class="role-card family" id="homeChooseFamily" type="button">
-          <div class="role-icon">💚</div><h3>Sou familiar</h3>
-          <p>Encontrar cuidadores.</p>
-          <span class="role-action">Acessar →</span>
-        </button>
-        <button class="role-card caregiver" id="homeChooseCaregiver" type="button">
-          <div class="role-icon">🧡</div><h3>Sou cuidador(a)</h3>
-          <p>Gerenciar meu perfil.</p>
-          <span class="role-action">Acessar →</span>
-        </button>
-      </div>
-    </div>
-  </section>
+  <div class="field"><label for="signupName">Nome completo</label><input id="signupName" type="text" placeholder="Seu nome completo" autocomplete="name"></div>
+  <div class="field"><label for="signupPhone">Telefone / WhatsApp</label><input id="signupPhone" type="tel" placeholder="(00) 00000-0000" autocomplete="tel"></div>
+  <div class="field"><label for="signupEmail">E-mail</label><input id="signupEmail" type="email" placeholder="seuemail@exemplo.com" autocomplete="email"></div>
+  <div class="field"><label for="signupPassword">Crie uma senha</label><input id="signupPassword" type="password" placeholder="Mínimo de 6 caracteres" autocomplete="new-password"></div>
 
-  <section id="profile" class="section panel hidden">
-    <div class="area-banner orange">
-      <div class="emoji">🧡</div>
-      <div><h2>Meu perfil profissional</h2><p>Conte às famílias sobre sua experiência e seus serviços.</p></div>
-    </div>
-    <div id="profileNotice" class="notice"></div>
-    <div class="form-grid">
-      <div class="field">
-        <label for="profileName">Nome completo</label>
-        <input id="profileName" type="text" placeholder="Seu nome">
-      </div>
-      <div class="field">
-        <label for="profilePhone">Telefone / WhatsApp</label>
-        <input id="profilePhone" type="tel" placeholder="Seu telefone">
-      </div>
-      <div class="field">
-        <label for="profileCity">Cidade</label>
-        <input id="profileCity" type="text" placeholder="Sua cidade">
-      </div>
-      <div class="field">
-        <label for="profileState">Estado</label>
-        <input id="profileState" type="text" placeholder="Ex.: BA">
-      </div>
-      <div class="field full">
-        <label for="profileExperience">Experiência</label>
-        <textarea id="profileExperience" placeholder="Conte um pouco sobre sua experiência como cuidador(a)."></textarea>
-      </div>
-      <div class="field full">
-        <label for="profileServices">Serviços oferecidos</label>
-        <textarea id="profileServices" placeholder="Ex.: companhia, auxílio na rotina, acompanhamento..."></textarea>
-      </div>
-      <div class="field full">
-        <label for="profileAvailability">Disponibilidade</label>
-        <input id="profileAvailability" type="text" placeholder="Ex.: manhã, tarde, noite, finais de semana">
-      </div>
-    </div>
-    <div class="actions">
-      <button class="btn btn-orange" id="saveProfileBtn" type="button">Salvar meu perfil</button>
-      <button class="btn btn-light" id="backHomeProfile" type="button">Voltar</button>
-    </div>
-  </section>
+  <div class="section-heading" style="margin-top:24px">
+    <span class="eyebrow">ESCOLHA UMA OPÇÃO</span>
+    <h2 style="font-size:21px">Como você deseja participar?</h2>
+  </div>
+  <div class="role-grid">
+    <button type="button" class="role-card family" id="chooseFamily">
+      <div class="role-icon">💚</div><h3>Sou familiar</h3>
+      <p>Quero encontrar cuidadores.</p><span class="role-action">Selecionar familiar →</span>
+    </button>
+    <button type="button" class="role-card caregiver" id="chooseCaregiver">
+      <div class="role-icon">🧡</div><h3>Sou cuidador(a)</h3>
+      <p>Quero divulgar meu perfil.</p><span class="role-action">Selecionar cuidador(a) →</span>
+    </button>
+  </div>
+  <input type="hidden" id="signupType">
 
-  <section id="search" class="section panel hidden">
-    <div class="area-banner green">
-      <div class="emoji">💚</div>
-      <div><h2>Encontre cuidadores</h2><p>Veja os perfis profissionais disponíveis no Cuidar+.</p></div>
+  <div id="caregiverSignupFields" class="extra-fields hidden">
+    <h3>🧡 Dados complementares do cuidador</h3>
+    <p>Essas informações ajudam a completar seu cadastro profissional.</p>
+    <div class="field">
+      <label for="signupBirth">Data de nascimento</label>
+      <input id="signupBirth" type="date">
     </div>
-    <div class="form-grid">
-      <div class="field">
-        <label for="searchCity">Cidade</label>
-        <input id="searchCity" type="text" placeholder="Digite a cidade">
-      </div>
-      <div class="field">
-        <label for="searchState">Estado</label>
-        <input id="searchState" type="text" placeholder="Ex.: BA">
-      </div>
+    <div class="field">
+      <label for="signupEducation">Escolaridade</label>
+      <select id="signupEducation">
+        <option value="">Selecione sua escolaridade</option>
+        <option>Ensino fundamental incompleto</option>
+        <option>Ensino fundamental completo</option>
+        <option>Ensino médio incompleto</option>
+        <option>Ensino médio completo</option>
+        <option>Ensino técnico</option>
+        <option>Ensino superior incompleto</option>
+        <option>Ensino superior completo</option>
+        <option>Pós-graduação</option>
+      </select>
     </div>
-    <div class="actions">
-      <button class="btn btn-green" id="searchBtn" type="button">Buscar cuidadores</button>
-      <button class="btn btn-light" id="backHomeSearch" type="button">Voltar</button>
+    <div class="field">
+      <label for="signupMother">Nome completo da mãe</label>
+      <input id="signupMother" type="text" placeholder="Nome completo da mãe">
     </div>
-    <div id="searchNotice" class="notice"></div>
-    <div id="searchResults" style="margin-top:20px"></div>
-  </section>
+  </div>
+
+  <div class="actions" style="margin-top:22px">
+    <button class="btn btn-green btn-wide" id="createAccountBtn" type="button">Finalizar cadastro</button>
+    <button class="btn btn-light btn-wide" id="backLogin" type="button">Já tenho uma conta</button>
+  </div>
+</section>
+
+<section id="home" class="section hidden">
+  <div class="topline">
+    <div><span class="pill">ÁREA DO USUÁRIO</span><h2 id="welcomeTitle">Olá!</h2></div>
+    <button class="btn btn-light" id="logoutBtn" type="button">Sair da conta</button>
+  </div>
+  <div id="homeFamily" class="panel hidden">
+    <div class="area-banner green"><div class="emoji">💚</div><div><h2>Área da família</h2><p>Encontre pessoas preparadas para oferecer cuidado e atenção.</p></div></div>
+    <button class="btn btn-green btn-wide" id="goSearch" type="button">Encontrar cuidadores</button>
+  </div>
+  <div id="homeCaregiver" class="panel hidden">
+    <div class="area-banner orange"><div class="emoji">🧡</div><div><h2>Área do cuidador</h2><p>Apresente sua experiência e encontre oportunidades.</p></div></div>
+    <button class="btn btn-orange btn-wide" id="goProfile" type="button">Meu perfil profissional</button>
+  </div>
+  <div id="homeBoth" class="panel hidden">
+    <div class="section-heading"><h2>Escolha sua área</h2><p>Selecione como deseja continuar.</p></div>
+    <div class="role-grid">
+      <button class="role-card family" id="homeChooseFamily" type="button"><div class="role-icon">💚</div><h3>Sou familiar</h3><p>Encontrar cuidadores.</p><span class="role-action">Acessar →</span></button>
+      <button class="role-card caregiver" id="homeChooseCaregiver" type="button"><div class="role-icon">🧡</div><h3>Sou cuidador(a)</h3><p>Gerenciar meu perfil.</p><span class="role-action">Acessar →</span></button>
+    </div>
+  </div>
+</section>
+
+<section id="profile" class="section panel hidden">
+  <div class="area-banner orange"><div class="emoji">🧡</div><div><h2>Meu perfil profissional</h2><p>Conte às famílias sobre sua experiência e seus serviços.</p></div></div>
+  <div id="profileNotice" class="notice"></div>
+  <div class="form-grid">
+    <div class="field"><label for="profileName">Nome completo</label><input id="profileName" type="text" placeholder="Seu nome"></div>
+    <div class="field"><label for="profilePhone">Telefone / WhatsApp</label><input id="profilePhone" type="tel" placeholder="Seu telefone"></div>
+    <div class="field"><label for="profileBirth">Data de nascimento</label><input id="profileBirth" type="date"></div>
+    <div class="field"><label for="profileEducation">Escolaridade</label>
+      <select id="profileEducation">
+        <option value="">Selecione sua escolaridade</option>
+        <option>Ensino fundamental incompleto</option>
+        <option>Ensino fundamental completo</option>
+        <option>Ensino médio incompleto</option>
+        <option>Ensino médio completo</option>
+        <option>Ensino técnico</option>
+        <option>Ensino superior incompleto</option>
+        <option>Ensino superior completo</option>
+        <option>Pós-graduação</option>
+      </select>
+    </div>
+    <div class="field full"><label for="profileMother">Nome completo da mãe</label><input id="profileMother" type="text" placeholder="Nome completo da mãe"></div>
+    <div class="field"><label for="profileCity">Cidade</label><input id="profileCity" type="text" placeholder="Sua cidade"></div>
+    <div class="field"><label for="profileState">Estado</label><input id="profileState" type="text" placeholder="Ex.: BA"></div>
+    <div class="field full"><label for="profileExperience">Experiência</label><textarea id="profileExperience" placeholder="Conte um pouco sobre sua experiência como cuidador(a)."></textarea></div>
+    <div class="field full"><label for="profileServices">Serviços oferecidos</label><textarea id="profileServices" placeholder="Ex.: companhia, auxílio na rotina, acompanhamento..."></textarea></div>
+    <div class="field full"><label for="profileAvailability">Disponibilidade</label><input id="profileAvailability" type="text" placeholder="Ex.: manhã, tarde, noite, finais de semana"></div>
+  </div>
+  <div class="actions">
+    <button class="btn btn-orange" id="saveProfileBtn" type="button">Salvar meu perfil</button>
+    <button class="btn btn-light" id="backHomeProfile" type="button">Voltar</button>
+  </div>
+</section>
+
+<section id="search" class="section panel hidden">
+  <div class="area-banner green"><div class="emoji">💚</div><div><h2>Encontre cuidadores</h2><p>Veja os perfis profissionais disponíveis no Cuidar+.</p></div></div>
+  <div class="form-grid">
+    <div class="field"><label for="searchCity">Cidade</label><input id="searchCity" type="text" placeholder="Digite a cidade"></div>
+    <div class="field"><label for="searchState">Estado</label><input id="searchState" type="text" placeholder="Ex.: BA"></div>
+  </div>
+  <div class="actions">
+    <button class="btn btn-green" id="searchBtn" type="button">Buscar cuidadores</button>
+    <button class="btn btn-light" id="backHomeSearch" type="button">Voltar</button>
+  </div>
+  <div id="searchNotice" class="notice"></div>
+  <div id="searchResults" style="margin-top:20px"></div>
+</section>
 </main>
 
 <footer>Cuidar+ · Cuidado e carinho para quem mais precisa.</footer>
 
 <script>
-const SUPABASE_URL = "https://kfbehttueqxveejlnehn.supabase.co";
-const SUPABASE_KEY = "sb_publishable_VrHPesvoe7yf0EpWrlMngQ_PlMUxVag";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const SUPABASE_URL="https://kfbehttueqxveejlnehn.supabase.co";
+const SUPABASE_KEY="sb_publishable_VrHPesvoe7yf0EpWrlMngQ_PlMUxVag";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let currentUser = null;
-let currentProfile = null;
-let selectedSignupType = "";
+let currentUser=null;
+let currentProfile=null;
+let selectedSignupType="";
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
 function showNotice(id,message,type="error"){
   const el=$(id);
@@ -560,7 +346,16 @@ function setSignupType(type){
   $("signupType").value=type;
   $("chooseFamily").style.outline=type==="familiar"?"3px solid #14734f":"none";
   $("chooseCaregiver").style.outline=type==="cuidador"?"3px solid #ed812d":"none";
+  $("caregiverSignupFields").classList.toggle("hidden",type!=="cuidador");
   $("createAccountBtn").className="btn btn-wide "+(type==="cuidador"?"btn-orange":"btn-green");
+}
+
+function getCaregiverSignupData(){
+  return {
+    data_nascimento:$("signupBirth").value||null,
+    escolaridade:$("signupEducation").value||null,
+    nome_mae:$("signupMother").value.trim()||null
+  };
 }
 
 async function ensureBasicProfile(user){
@@ -569,12 +364,19 @@ async function ensureBasicProfile(user){
     .from("profiles").select("*").eq("id",user.id).maybeSingle();
   if(readError) throw readError;
 
+  const metadataFields={
+    data_nascimento:meta.data_nascimento||null,
+    escolaridade:meta.escolaridade||null,
+    nome_mae:meta.nome_mae||null
+  };
+
   if(!existing){
     const {data,error}=await supabaseClient.from("profiles").insert({
       id:user.id,
       nome:meta.nome||"",
       telefone:meta.telefone||"",
-      tipo:meta.tipo||"familiar"
+      tipo:meta.tipo||"familiar",
+      ...metadataFields
     }).select().single();
     if(error) throw error;
     return data;
@@ -584,6 +386,10 @@ async function ensureBasicProfile(user){
   if(!existing.nome&&meta.nome) updates.nome=meta.nome;
   if(!existing.telefone&&meta.telefone) updates.telefone=meta.telefone;
   if(!existing.tipo&&meta.tipo) updates.tipo=meta.tipo;
+
+  Object.keys(metadataFields).forEach(key=>{
+    if(!existing[key]&&metadataFields[key]) updates[key]=metadataFields[key];
+  });
 
   if(Object.keys(updates).length){
     const {data,error}=await supabaseClient.from("profiles")
@@ -610,12 +416,10 @@ async function showHome(user){
     const name=currentProfile?.nome||user.user_metadata?.nome||"Olá";
     $("welcomeTitle").textContent="Olá, "+name+"!";
     ["homeFamily","homeCaregiver","homeBoth"].forEach(id=>$(id).classList.add("hidden"));
-
     const type=currentProfile?.tipo||user.user_metadata?.tipo||"";
     if(type==="familiar") $("homeFamily").classList.remove("hidden");
     else if(type==="cuidador") $("homeCaregiver").classList.remove("hidden");
     else $("homeBoth").classList.remove("hidden");
-
     showScreen("home");
   }catch(error){
     showNotice("authNotice","Não foi possível carregar seu perfil: "+error.message);
@@ -650,6 +454,7 @@ async function createAccount(){
   const email=$("signupEmail").value.trim();
   const password=$("signupPassword").value;
   const tipo=selectedSignupType;
+  const extra=getCaregiverSignupData();
 
   if(!nome||!telefone||!email||!password||!tipo){
     showNotice("signupNotice","Preencha todos os campos e escolha uma das opções.");
@@ -659,13 +464,19 @@ async function createAccount(){
     showNotice("signupNotice","A senha precisa ter pelo menos 6 caracteres.");
     return;
   }
+  if(tipo==="cuidador"&&(!extra.data_nascimento||!extra.escolaridade||!extra.nome_mae)){
+    showNotice("signupNotice","Preencha a data de nascimento, escolaridade e nome completo da mãe.");
+    return;
+  }
 
   $("createAccountBtn").disabled=true;
   $("createAccountBtn").textContent="Criando sua conta...";
+
   const {data,error}=await supabaseClient.auth.signUp({
     email,password,
-    options:{data:{nome,telefone,tipo}}
+    options:{data:{nome,telefone,tipo,...(tipo==="cuidador"?extra:{})}}
   });
+
   $("createAccountBtn").disabled=false;
   $("createAccountBtn").textContent="Finalizar cadastro";
 
@@ -684,8 +495,12 @@ async function openProfile(){
   try{
     await loadCurrentProfile();
     const p=currentProfile||{};
-    $("profileName").value=p.nome||currentUser?.user_metadata?.nome||"";
-    $("profilePhone").value=p.telefone||currentUser?.user_metadata?.telefone||"";
+    const meta=currentUser?.user_metadata||{};
+    $("profileName").value=p.nome||meta.nome||"";
+    $("profilePhone").value=p.telefone||meta.telefone||"";
+    $("profileBirth").value=p.data_nascimento||meta.data_nascimento||"";
+    $("profileEducation").value=p.escolaridade||meta.escolaridade||"";
+    $("profileMother").value=p.nome_mae||meta.nome_mae||"";
     $("profileCity").value=p.cidade||"";
     $("profileState").value=p.estado||"";
     $("profileExperience").value=p.experiencia||"";
@@ -707,21 +522,31 @@ async function saveProfile(){
     nome:$("profileName").value.trim(),
     telefone:$("profilePhone").value.trim(),
     tipo:"cuidador",
+    data_nascimento:$("profileBirth").value||null,
+    escolaridade:$("profileEducation").value||null,
+    nome_mae:$("profileMother").value.trim()||null,
     cidade:$("profileCity").value.trim(),
     estado:$("profileState").value.trim(),
     experiencia:$("profileExperience").value.trim(),
     servicos:$("profileServices").value.trim(),
     disponibilidade:$("profileAvailability").value.trim()
   };
+
   if(!payload.nome||!payload.telefone){
     showNotice("profileNotice","Informe seu nome e telefone.");
     return;
   }
+  if(!payload.data_nascimento||!payload.escolaridade||!payload.nome_mae){
+    showNotice("profileNotice","Preencha também a data de nascimento, escolaridade e nome completo da mãe.");
+    return;
+  }
+
   $("saveProfileBtn").disabled=true;
   $("saveProfileBtn").textContent="Salvando...";
   const {error}=await supabaseClient.from("profiles").upsert(payload,{onConflict:"id"});
   $("saveProfileBtn").disabled=false;
   $("saveProfileBtn").textContent="Salvar meu perfil";
+
   if(error){
     showNotice("profileNotice","Erro ao salvar o perfil: "+error.message);
     return;
@@ -733,7 +558,6 @@ async function saveProfile(){
 function addResultCard(profile){
   const card=document.createElement("article");
   card.className="result-card";
-
   const name=document.createElement("h3");
   name.textContent=profile.nome||"Cuidador(a)";
   card.appendChild(name);
@@ -746,7 +570,8 @@ function addResultCard(profile){
     ["Experiência: ",profile.experiencia],
     ["Serviços: ",profile.servicos],
     ["Disponibilidade: ",profile.disponibilidade],
-    ["Telefone: ",profile.telefone]
+    ["Telefone: ",profile.telefone],
+    ["Escolaridade: ",profile.escolaridade]
   ].forEach(([label,value])=>{
     if(value){
       const p=document.createElement("p");
@@ -767,7 +592,6 @@ async function searchCaregivers(){
   $("searchResults").replaceChildren();
   const city=$("searchCity").value.trim();
   const state=$("searchState").value.trim();
-
   let query=supabaseClient.from("profiles").select("*").eq("tipo","cuidador");
   if(city) query=query.ilike("cidade","%"+city+"%");
   if(state) query=query.ilike("estado","%"+state+"%");
