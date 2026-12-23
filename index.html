@@ -2,203 +2,190 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cuidar+</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f2f8f4;
-      color: #234332;
-    }
-    header {
-      background: #16834b;
-      color: white;
-      padding: 22px;
-      text-align: center;
-    }
-    header h1 { margin: 0; font-size: 30px; }
-    main {
-      max-width: 480px;
-      margin: 30px auto;
-      padding: 22px;
-    }
-    .card {
-      background: white;
-      padding: 24px;
-      border-radius: 16px;
-      box-shadow: 0 3px 14px #00000012;
-    }
-    input, button {
-      width: 100%;
-      padding: 14px;
-      margin-top: 12px;
-      border-radius: 9px;
-      font-size: 16px;
-    }
-    input { border: 1px solid #ccc; }
-    button {
-      border: 0;
-      background: #16834b;
-      color: white;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    button.secondary {
-      background: #e5f2e9;
-      color: #16834b;
-    }
-    .hidden { display: none; }
-    .choice {
-      border: 1px solid #dce9df;
-      padding: 18px;
-      border-radius: 12px;
-      margin-top: 14px;
-      background: #f8fcf9;
-    }
-    #message {
-      margin-top: 14px;
-      font-size: 14px;
-      text-align: center;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuidar+</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f2f8f4;color:#234332}
+header{background:#16834b;color:white;padding:20px;text-align:center}
+main{max-width:500px;margin:25px auto;padding:16px}
+.card{background:white;padding:22px;border-radius:16px;box-shadow:0 3px 14px #0001}
+input,button{width:100%;padding:14px;margin-top:12px;border-radius:9px;font-size:16px}
+input{border:1px solid #ccc}
+button{border:0;background:#16834b;color:white;font-weight:bold}
+.secondary{background:#e5f2e9;color:#16834b}
+.choice{border:1px solid #dce9df;padding:16px;border-radius:12px;margin-top:14px;background:#f8fcf9}
+.hidden{display:none}
+#message{margin-top:14px;text-align:center;font-size:14px}
+.caregiver{padding:14px;border:1px solid #dce9df;border-radius:10px;margin-top:12px}
+</style>
 </head>
 <body>
-  <header>
-    <h1>Cuidar+</h1>
-    <p>Cuidado e carinho para quem mais precisa.</p>
-  </header>
+<header>
+<h1>Cuidar+</h1>
+<p>Cuidado e carinho para quem mais precisa.</p>
+</header>
+<main>
+<section id="login" class="card">
+<h2>Bem-vindo ao Cuidar+</h2>
+<p>Entre ou crie sua conta para continuar.</p>
+<input id="email" type="email" placeholder="Seu e-mail">
+<input id="password" type="password" placeholder="Sua senha">
+<button id="loginBtn">Entrar</button>
+<button id="signupBtn" class="secondary">Criar minha conta</button>
+<div id="message"></div>
+</section>
 
-  <main>
-    <section id="login" class="card">
-      <h2>Bem-vindo ao Cuidar+</h2>
-      <p>Entre ou crie sua conta para continuar.</p>
+<section id="home" class="card hidden">
+<h2>Bem-vindo ao Cuidar+! 💚</h2>
+<p id="welcome"></p>
+<div class="choice">
+<h3>Sou familiar</h3>
+<p>Encontre cuidadores para quem você ama.</p>
+<button id="familyBtn">Encontrar cuidadores</button>
+</div>
+<div class="choice">
+<h3>Sou cuidador(a)</h3>
+<p>Cadastre suas informações e encontre oportunidades.</p>
+<button id="profileBtn">Meu perfil</button>
+</div>
+<button id="logoutBtn" class="secondary">Sair da conta</button>
+</section>
 
-      <input id="email" type="email" placeholder="Seu e-mail">
-      <input id="password" type="password" placeholder="Sua senha">
+<section id="profile" class="card hidden">
+<h2>Meu perfil de cuidador(a)</h2>
+<p>Preencha seus dados para aparecer na busca.</p>
+<input id="name" placeholder="Seu nome completo">
+<input id="phone" placeholder="Seu telefone com DDD">
+<button id="saveProfile">Salvar meu perfil</button>
+<button class="secondary" id="backProfile">Voltar</button>
+<div id="profileMessage"></div>
+</section>
 
-      <button id="loginBtn">Entrar</button>
-      <button id="signupBtn" class="secondary">Criar minha conta</button>
-      <div id="message"></div>
-    </section>
+<section id="search" class="card hidden">
+<h2>Encontrar cuidadores</h2>
+<p>Veja os profissionais cadastrados no Cuidar+.</p>
+<button id="loadCaregivers">Buscar cuidadores</button>
+<div id="caregiverList"></div>
+<button class="secondary" id="backSearch">Voltar</button>
+</section>
+</main>
 
-    <section id="home" class="card hidden">
-      <h2>Você entrou no Cuidar+! 💚</h2>
-      <p id="welcome"></p>
+<script>
+const SUPABASE_URL='https://kfbehttueqxveejlnehn.supabase.co';
+const SUPABASE_KEY='sb_publishable_VrHPesvoe7yf0EpWrlMngQ_PlMUxVag';
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-      <div class="choice">
-        <h3>Sou familiar</h3>
-        <p>Encontre cuidadores para quem você ama.</p>
-        <button onclick="alert('Área de busca em desenvolvimento.')">
-          Encontrar cuidadores
-        </button>
-      </div>
+const screens=['login','home','profile','search'];
+let currentUser=null;
 
-      <div class="choice">
-        <h3>Sou cuidador(a)</h3>
-        <p>Prepare seu perfil para encontrar oportunidades.</p>
-        <button onclick="alert('Área do cuidador em desenvolvimento.')">
-          Meu perfil
-        </button>
-      </div>
+function showScreen(id){
+screens.forEach(s=>document.getElementById(s).classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+function showMessage(id,text){
+document.getElementById(id).textContent=text;
+}
+function showHome(user){
+currentUser=user;
+document.getElementById('welcome').textContent='Conta conectada: '+(user.email||'usuário');
+showScreen('home');
+}
 
-      <button id="logoutBtn" class="secondary">Sair da conta</button>
-    </section>
-  </main>
+document.getElementById('loginBtn').onclick=async()=>{
+showMessage('message','Entrando...');
+const email=document.getElementById('email').value.trim();
+const password=document.getElementById('password').value;
+const {data,error}=await client.auth.signInWithPassword({email,password});
+if(error){showMessage('message',error.message);return}
+showHome(data.user);
+};
 
-  <script>
-    const SUPABASE_URL = 'https://kfbehttueqxveejlnehn.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_VrHPesvoe7yf0EpWrlMngQ_PlMUxVag';
+document.getElementById('signupBtn').onclick=async()=>{
+showMessage('message','Criando conta...');
+const email=document.getElementById('email').value.trim();
+const password=document.getElementById('password').value;
+if(!email||password.length<6){
+showMessage('message','Informe um e-mail e uma senha com pelo menos 6 caracteres.');
+return;
+}
+const {data,error}=await client.auth.signUp({email,password});
+if(error){showMessage('message',error.message);return}
+if(data.session)showHome(data.user);
+else showMessage('message','Conta criada! Confirme seu e-mail e depois faça login.');
+};
 
-    const client = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
+document.getElementById('profileBtn').onclick=async()=>{
+showScreen('profile');
+showMessage('profileMessage','');
+const {data,error}=await client.from('profiles').select('nome,telefone').eq('id',currentUser.id).maybeSingle();
+if(error){showMessage('profileMessage','Não foi possível carregar seu perfil: '+error.message);return}
+if(data){
+document.getElementById('name').value=data.nome||'';
+document.getElementById('phone').value=data.telefone||'';
+}
+};
 
-    const loginScreen = document.getElementById('login');
-    const homeScreen = document.getElementById('home');
-    const message = document.getElementById('message');
+document.getElementById('saveProfile').onclick=async()=>{
+const nome=document.getElementById('name').value.trim();
+const telefone=document.getElementById('phone').value.trim();
+if(!nome||!telefone){
+showMessage('profileMessage','Preencha seu nome e telefone.');
+return;
+}
+showMessage('profileMessage','Salvando...');
+const {error}=await client.from('profiles').upsert({
+id:currentUser.id,nome,telefone,tipo:'cuidador'
+},{onConflict:'id'});
+if(error){showMessage('profileMessage','Erro ao salvar: '+error.message);return}
+showMessage('profileMessage','Perfil salvo com sucesso! 💚');
+};
 
-    function showHome(user) {
-      loginScreen.classList.add('hidden');
-      homeScreen.classList.remove('hidden');
-      document.getElementById('welcome').textContent =
-        'Conta conectada: ' + (user.email || 'usuário');
-    }
+document.getElementById('familyBtn').onclick=()=>showScreen('search');
 
-    function showLogin() {
-      homeScreen.classList.add('hidden');
-      loginScreen.classList.remove('hidden');
-    }
+document.getElementById('loadCaregivers').onclick=async()=>{
+const list=document.getElementById('caregiverList');
+list.textContent='Buscando cuidadores...';
+const {data,error}=await client.from('profiles')
+.select('nome,telefone')
+.eq('tipo','cuidador');
+if(error){list.textContent='Não foi possível buscar: '+error.message;return}
+list.innerHTML='';
+if(!data||data.length===0){
+list.textContent='Ainda não há cuidadores cadastrados.';
+return;
+}
+data.forEach(person=>{
+const item=document.createElement('div');
+item.className='caregiver';
+const name=document.createElement('strong');
+name.textContent=person.nome||'Cuidador(a)';
+const phone=document.createElement('p');
+phone.textContent='Telefone: '+(person.telefone||'Não informado');
+item.append(name,phone);
+list.appendChild(item);
+});
+};
 
-    document.getElementById('loginBtn').onclick = async () => {
-      message.textContent = 'Entrando...';
+document.getElementById('backProfile').onclick=()=>showScreen('home');
+document.getElementById('backSearch').onclick=()=>showScreen('home');
 
-      const email = document.getElementById('email').value.trim();
-      const password = document.getElementById('password').value;
+document.getElementById('logoutBtn').onclick=async()=>{
+await client.auth.signOut();
+currentUser=null;
+showScreen('login');
+};
 
-      const { data, error } = await client.auth.signInWithPassword({
-        email,
-        password
-      });
+client.auth.onAuthStateChange((event,session)=>{
+if(session&&session.user)showHome(session.user);
+else{currentUser=null;showScreen('login');}
+});
 
-      if (error) {
-        message.textContent = error.message;
-        return;
-      }
-
-      showHome(data.user);
-    };
-
-    document.getElementById('signupBtn').onclick = async () => {
-      message.textContent = 'Criando conta...';
-
-      const email = document.getElementById('email').value.trim();
-      const password = document.getElementById('password').value;
-
-      const { data, error } = await client.auth.signUp({
-        email,
-        password
-      });
-
-      if (error) {
-        message.textContent = error.message;
-        return;
-      }
-
-      if (data.session && data.user) {
-        showHome(data.user);
-      } else {
-        message.textContent =
-          'Conta criada! Faça login para continuar.';
-      }
-    };
-
-    document.getElementById('logoutBtn').onclick = async () => {
-      await client.auth.signOut();
-      showLogin();
-    };
-
-    client.auth.onAuthStateChange((event, session) => {
-      if (session && session.user) {
-        showHome(session.user);
-      } else {
-        showLogin();
-      }
-    });
-
-    async function checkSession() {
-      const { data } = await client.auth.getSession();
-
-      if (data.session) {
-        showHome(data.session.user);
-      }
-    }
-
-    checkSession();
-  </script>
+client.auth.getSession().then(({data})=>{
+if(data.session)showHome(data.session.user);
+});
+</script>
 </body>
 </html>
