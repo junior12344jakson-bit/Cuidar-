@@ -2,53 +2,203 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cuidar+</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-body{font-family:Arial;background:#f1f8f3;color:#183b2a;margin:0;padding:25px}
-main{max-width:430px;margin:30px auto}
-.card{background:white;padding:25px;border-radius:18px}
-h1{text-align:center;color:#16834a;font-size:36px}
-p{text-align:center}
-input,button{box-sizing:border-box;width:100%;padding:14px;margin:8px 0;border-radius:9px;font-size:16px}
-input{border:1px solid #ccc}
-button{background:#16834a;color:white;border:0;font-weight:bold}
-#status{overflow-wrap:anywhere}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuidar+</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f8f4;
+      color: #234332;
+    }
+    header {
+      background: #16834b;
+      color: white;
+      padding: 22px;
+      text-align: center;
+    }
+    header h1 { margin: 0; font-size: 30px; }
+    main {
+      max-width: 480px;
+      margin: 30px auto;
+      padding: 22px;
+    }
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 3px 14px #00000012;
+    }
+    input, button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      border-radius: 9px;
+      font-size: 16px;
+    }
+    input { border: 1px solid #ccc; }
+    button {
+      border: 0;
+      background: #16834b;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: #e5f2e9;
+      color: #16834b;
+    }
+    .hidden { display: none; }
+    .choice {
+      border: 1px solid #dce9df;
+      padding: 18px;
+      border-radius: 12px;
+      margin-top: 14px;
+      background: #f8fcf9;
+    }
+    #message {
+      margin-top: 14px;
+      font-size: 14px;
+      text-align: center;
+    }
+  </style>
 </head>
 <body>
-<main>
-<div class="card">
-<h1>Cuidar+</h1>
-<p>Conectando quem precisa de cuidado a quem sabe cuidar.</p>
-<input id="email" type="email" placeholder="Seu e-mail">
-<input id="password" type="password" placeholder="Sua senha">
-<button onclick="cadastrar()">Criar minha conta</button>
-<button onclick="entrar()">Entrar</button>
-<p id="status"></p>
-</div>
-</main>
-<script>
-const cliente = supabase.createClient(
-"https://kfbehttueqxveejlnehn.supabase.co",
-"sb_publishable_VrHPesvoe7yf0EpWrlMngQ_PlMUxVag"
-);
+  <header>
+    <h1>Cuidar+</h1>
+    <p>Cuidado e carinho para quem mais precisa.</p>
+  </header>
 
-async function cadastrar(){
-const email=document.getElementById("email").value;
-const password=document.getElementById("password").value;
-const {data,error}=await cliente.auth.signUp({email,password});
-document.getElementById("status").textContent=error?error.message:"Cadastro iniciado! Confira seu e-mail.";
-}
+  <main>
+    <section id="login" class="card">
+      <h2>Bem-vindo ao Cuidar+</h2>
+      <p>Entre ou crie sua conta para continuar.</p>
 
-async function entrar(){
-const email=document.getElementById("email").value;
-const password=document.getElementById("password").value;
-const {data,error}=await cliente.auth.signInWithPassword({email,password});
-document.getElementById("status").textContent=error?error.message:"Login realizado com sucesso!";
-}
-</script>
+      <input id="email" type="email" placeholder="Seu e-mail">
+      <input id="password" type="password" placeholder="Sua senha">
+
+      <button id="loginBtn">Entrar</button>
+      <button id="signupBtn" class="secondary">Criar minha conta</button>
+      <div id="message"></div>
+    </section>
+
+    <section id="home" class="card hidden">
+      <h2>Você entrou no Cuidar+! 💚</h2>
+      <p id="welcome"></p>
+
+      <div class="choice">
+        <h3>Sou familiar</h3>
+        <p>Encontre cuidadores para quem você ama.</p>
+        <button onclick="alert('Área de busca em desenvolvimento.')">
+          Encontrar cuidadores
+        </button>
+      </div>
+
+      <div class="choice">
+        <h3>Sou cuidador(a)</h3>
+        <p>Prepare seu perfil para encontrar oportunidades.</p>
+        <button onclick="alert('Área do cuidador em desenvolvimento.')">
+          Meu perfil
+        </button>
+      </div>
+
+      <button id="logoutBtn" class="secondary">Sair da conta</button>
+    </section>
+  </main>
+
+  <script>
+    const SUPABASE_URL = 'https://kfbehttueqxveejlnehn.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_VrHPesvoe7yf0EpWrlMngQ_PlMUxVag';
+
+    const client = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const loginScreen = document.getElementById('login');
+    const homeScreen = document.getElementById('home');
+    const message = document.getElementById('message');
+
+    function showHome(user) {
+      loginScreen.classList.add('hidden');
+      homeScreen.classList.remove('hidden');
+      document.getElementById('welcome').textContent =
+        'Conta conectada: ' + (user.email || 'usuário');
+    }
+
+    function showLogin() {
+      homeScreen.classList.add('hidden');
+      loginScreen.classList.remove('hidden');
+    }
+
+    document.getElementById('loginBtn').onclick = async () => {
+      message.textContent = 'Entrando...';
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      const { data, error } = await client.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) {
+        message.textContent = error.message;
+        return;
+      }
+
+      showHome(data.user);
+    };
+
+    document.getElementById('signupBtn').onclick = async () => {
+      message.textContent = 'Criando conta...';
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      const { data, error } = await client.auth.signUp({
+        email,
+        password
+      });
+
+      if (error) {
+        message.textContent = error.message;
+        return;
+      }
+
+      if (data.session && data.user) {
+        showHome(data.user);
+      } else {
+        message.textContent =
+          'Conta criada! Faça login para continuar.';
+      }
+    };
+
+    document.getElementById('logoutBtn').onclick = async () => {
+      await client.auth.signOut();
+      showLogin();
+    };
+
+    client.auth.onAuthStateChange((event, session) => {
+      if (session && session.user) {
+        showHome(session.user);
+      } else {
+        showLogin();
+      }
+    });
+
+    async function checkSession() {
+      const { data } = await client.auth.getSession();
+
+      if (data.session) {
+        showHome(data.session.user);
+      }
+    }
+
+    checkSession();
+  </script>
 </body>
 </html>
