@@ -4,504 +4,706 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cuidar+</title>
+<meta name="theme-color" content="#146b4b">
+<title>Cuidar+ | Cuidado e carinho</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+:root {
+  --green:#14734f;
+  --green-dark:#0c5038;
+  --green-light:#eaf6ef;
+  --orange:#e87925;
+  --orange-dark:#bd5412;
+  --orange-light:#fff1e5;
+  --ink:#202b26;
+  --muted:#68756e;
+  --line:#e5ebe7;
+  --white:#fff;
+  --bg:#f4f7f5;
+  --shadow:0 12px 35px rgba(24,55,39,.09);
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f2f8f4;color:#234332}
-header{background:#16834b;color:white;padding:20px;text-align:center}
-main{max-width:500px;margin:25px auto;padding:16px}
-.card{background:white;padding:22px;border-radius:16px;box-shadow:0 3px 14px #0001}
-input,button,select{width:100%;padding:14px;margin-top:12px;border-radius:9px;font-size:16px}
-input,select{border:1px solid #ccc;background:white}
-button{border:0;background:#16834b;color:white;font-weight:bold;cursor:pointer}
-.secondary{background:#e5f2e9;color:#16834b}
-.choice{border:1px solid #dce9df;padding:16px;border-radius:12px;margin-top:14px;background:#f8fcf9}
-.hidden{display:none}
-#message,#profileMessage,#signupMessage{margin-top:14px;text-align:center;font-size:14px}
-.caregiver{padding:14px;border:1px solid #dce9df;border-radius:10px;margin-top:12px}
+body{
+  margin:0;
+  font-family:Inter,Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  min-height:100vh;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{
+  background:linear-gradient(120deg,#0c5038,#19845b);
+  color:white;
+  padding:22px 6%;
+  box-shadow:0 5px 20px rgba(0,0,0,.12);
+}
+.header-inner{
+  max-width:1120px;margin:auto;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{
+  width:46px;height:46px;border-radius:15px;
+  display:grid;place-items:center;background:#ffffff24;
+  font-size:25px;font-weight:800;
+}
+.brand h1{font-size:25px;margin:0;letter-spacing:-.7px}
+.brand small{display:block;font-size:12px;opacity:.85;margin-top:3px}
+.header-tag{font-size:13px;opacity:.9}
+main{max-width:1120px;margin:34px auto;padding:0 20px 60px}
+.hero{
+  background:linear-gradient(120deg,#fff,#f0f8f3);
+  border:1px solid #e2eee6;border-radius:25px;
+  padding:34px;display:grid;grid-template-columns:1.4fr .6fr;
+  gap:20px;align-items:center;box-shadow:var(--shadow);
+}
+.hero h2{font-size:clamp(27px,4vw,40px);line-height:1.12;margin:0 0 12px;color:#174d36}
+.hero p{font-size:16px;line-height:1.7;color:var(--muted);max-width:600px;margin:0}
+.hero-art{
+  min-height:150px;border-radius:22px;background:#dff1e5;
+  display:grid;place-items:center;font-size:75px;
+}
+.section{margin-top:26px}
+.panel{
+  background:white;border:1px solid var(--line);
+  border-radius:22px;padding:28px;box-shadow:var(--shadow);
+}
+.panel h2{margin:0 0 8px;font-size:25px}
+.panel p.lead{color:var(--muted);line-height:1.6;margin:0 0 22px}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.role-card{
+  border:1px solid var(--line);border-radius:20px;padding:23px;
+  background:white;text-align:left;transition:.2s;min-height:190px;
+}
+.role-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.role-card.family{border-top:5px solid var(--green)}
+.role-card.caregiver{border-top:5px solid var(--orange)}
+.role-icon{font-size:34px;margin-bottom:12px}
+.role-card h3{font-size:20px;margin:0 0 8px}
+.role-card p{color:var(--muted);line-height:1.5;margin:0 0 16px}
+.role-card strong{font-size:14px}
+.family-text{color:var(--green)}
+.caregiver-text{color:var(--orange-dark)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:15px}
+.field.full{grid-column:1/-1}
+label{display:block;font-weight:700;font-size:13px;margin-bottom:7px}
+input,textarea,select{
+  width:100%;border:1px solid #dce5df;border-radius:12px;
+  padding:13px 14px;background:#fff;color:var(--ink);outline:none;
+  transition:.2s;
+}
+input:focus,textarea:focus,select:focus{
+  border-color:var(--green);box-shadow:0 0 0 3px #14734f18;
+}
+textarea{min-height:100px;resize:vertical}
+.btn{
+  border:0;border-radius:12px;padding:13px 20px;
+  font-weight:750;transition:.2s;display:inline-flex;
+  align-items:center;justify-content:center;gap:8px;
+}
+.btn:hover{filter:brightness(.96);transform:translateY(-1px)}
+.btn-green{background:var(--green);color:white}
+.btn-orange{background:var(--orange);color:white}
+.btn-light{background:#edf2ef;color:#34443a}
+.btn-outline{background:white;border:1px solid var(--line);color:var(--ink)}
+.btn-wide{width:100%}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.switch-line{text-align:center;margin-top:18px;color:var(--muted);font-size:14px}
+.link-btn{border:0;background:none;color:var(--green);font-weight:800;padding:4px}
+.hidden{display:none!important}
+.notice{
+  padding:13px 15px;border-radius:12px;margin:15px 0;
+  font-size:14px;line-height:1.5;display:none;
+}
+.notice.show{display:block}
+.notice.error{background:#fff0ee;color:#a52c21}
+.notice.success{background:#eaf7ef;color:#17633e}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.area-banner{
+  padding:22px 24px;border-radius:18px;margin-bottom:20px;
+  display:flex;align-items:center;gap:15px;
+}
+.area-banner.green{background:var(--green-light);color:var(--green-dark)}
+.area-banner.orange{background:var(--orange-light);color:var(--orange-dark)}
+.area-banner .emoji{font-size:34px}
+.area-banner h2{margin:0 0 5px;font-size:23px}
+.area-banner p{margin:0;opacity:.85;line-height:1.5}
+.result-card{
+  padding:18px;border:1px solid var(--line);border-radius:15px;
+  margin-top:13px;background:#fff;
+}
+.result-card h3{margin:0 0 7px;font-size:18px}
+.result-card p{margin:5px 0;color:var(--muted);line-height:1.5}
+.pill{
+  display:inline-block;padding:5px 10px;border-radius:30px;
+  background:#edf5ef;color:var(--green);font-size:12px;font-weight:700;
+}
+.empty{
+  padding:25px;text-align:center;background:#f8faf8;
+  border:1px dashed #ccd9d0;border-radius:14px;color:var(--muted);
+}
+footer{text-align:center;color:#87938b;font-size:12px;padding:20px}
+@media(max-width:700px){
+  header{padding:17px 20px}
+  .header-tag{display:none}
+  main{margin-top:20px;padding:0 14px 40px}
+  .hero{grid-template-columns:1fr;padding:24px}
+  .hero-art{min-height:100px;font-size:55px}
+  .role-grid,.form-grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .panel{padding:21px}
+  .role-card{min-height:0}
+}
 </style>
 </head>
 
 <body>
-
 <header>
-<h1>Cuidar+</h1>
-<p>Cuidado e carinho para quem mais precisa.</p>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark">+</div>
+      <div>
+        <h1>Cuidar+</h1>
+        <small>Cuidado, carinho e confiança</small>
+      </div>
+    </div>
+    <div class="header-tag">Conectando pessoas a quem cuida 💚</div>
+  </div>
 </header>
 
 <main>
+  <section class="hero">
+    <div>
+      <h2>Cuidar de quem você ama ficou mais fácil.</h2>
+      <p>Encontre profissionais de cuidado ou apresente seu trabalho para famílias que precisam de ajuda. Um espaço pensado para aproximar pessoas.</p>
+    </div>
+    <div class="hero-art">🤝</div>
+  </section>
 
-<!-- TELA DE LOGIN -->
+  <section id="login" class="section panel">
+    <h2>Bem-vindo ao Cuidar+!</h2>
+    <p class="lead">Entre na sua conta ou crie seu cadastro para começar.</p>
 
-<section id="login" class="card">
-<h2>Bem-vindo ao Cuidar+</h2>
-<p>Entre na sua conta para continuar.</p>
+    <div id="authNotice" class="notice"></div>
 
-<input id="email" type="email" placeholder="Seu e-mail">
-<input id="password" type="password" placeholder="Sua senha">
+    <div class="field">
+      <label for="email">E-mail</label>
+      <input id="email" type="email" placeholder="seuemail@exemplo.com" autocomplete="email">
+    </div>
+    <div class="field">
+      <label for="password">Senha</label>
+      <input id="password" type="password" placeholder="Digite sua senha" autocomplete="current-password">
+    </div>
+    <div class="actions">
+      <button class="btn btn-green" id="loginBtn" type="button">Entrar na minha conta</button>
+      <button class="btn btn-light" id="signupBtn" type="button">Criar minha conta</button>
+    </div>
+  </section>
 
-<button id="loginBtn">Entrar</button>
-<button id="signupBtn" class="secondary">Criar minha conta</button>
+  <section id="signup" class="section panel hidden">
+    <h2>Crie sua conta</h2>
+    <p class="lead">Primeiro, conte um pouquinho sobre você.</p>
+    <div id="signupNotice" class="notice"></div>
 
-<div id="message"></div>
-</section>
+    <div class="field">
+      <label for="signupName">Nome completo</label>
+      <input id="signupName" type="text" placeholder="Seu nome">
+    </div>
+    <div class="field">
+      <label for="signupPhone">Telefone / WhatsApp</label>
+      <input id="signupPhone" type="tel" placeholder="(00) 00000-0000">
+    </div>
+    <div class="field">
+      <label for="signupEmail">E-mail</label>
+      <input id="signupEmail" type="email" placeholder="seuemail@exemplo.com">
+    </div>
+    <div class="field">
+      <label for="signupPassword">Crie uma senha</label>
+      <input id="signupPassword" type="password" placeholder="Mínimo de 6 caracteres">
+    </div>
 
-<!-- TELA DE CADASTRO -->
+    <label>Como você deseja usar o Cuidar+?</label>
+    <div class="role-grid">
+      <button type="button" class="role-card family" id="chooseFamily">
+        <div class="role-icon">💚</div>
+        <h3>Sou familiar</h3>
+        <p>Quero encontrar cuidadores para alguém da minha família.</p>
+        <strong class="family-text">Selecionar familiar →</strong>
+      </button>
+      <button type="button" class="role-card caregiver" id="chooseCaregiver">
+        <div class="role-icon">🧡</div>
+        <h3>Sou cuidador(a)</h3>
+        <p>Quero apresentar meu perfil e encontrar oportunidades.</p>
+        <strong class="caregiver-text">Selecionar cuidador(a) →</strong>
+      </button>
+    </div>
+    <input type="hidden" id="signupType">
+    <div class="actions" style="margin-top:20px">
+      <button class="btn btn-green btn-wide" id="createAccountBtn" type="button">Finalizar cadastro</button>
+    </div>
+    <div class="switch-line">Já tem uma conta?
+      <button class="link-btn" id="backLogin" type="button">Entrar</button>
+    </div>
+  </section>
 
-<section id="signup" class="card hidden">
-<h2>Criar minha conta 💚</h2>
-<p>Preencha seus dados para fazer parte do Cuidar+.</p>
+  <section id="home" class="section hidden">
+    <div class="topline">
+      <div>
+        <span class="pill">Sua conta Cuidar+</span>
+        <h2 id="welcomeTitle" style="margin:9px 0 0">Olá!</h2>
+      </div>
+      <button class="btn btn-light" id="logoutBtn" type="button">Sair da conta</button>
+    </div>
 
-<input id="signupName" placeholder="Seu nome completo">
-<input id="signupPhone" type="tel" placeholder="Seu telefone com DDD">
-<input id="signupEmail" type="email" placeholder="Seu e-mail">
-<input id="signupPassword" type="password" placeholder="Crie uma senha (mínimo 6 caracteres)">
+    <div id="homeFamily" class="panel hidden">
+      <div class="area-banner green">
+        <div class="emoji">💚</div>
+        <div>
+          <h2>Área da família</h2>
+          <p>Encontre pessoas preparadas para oferecer cuidado e atenção.</p>
+        </div>
+      </div>
+      <button class="btn btn-green btn-wide" id="goSearch" type="button">Encontrar cuidadores</button>
+    </div>
 
-<label for="signupType">Quero me cadastrar como:</label>
-<select id="signupType">
-<option value="">Selecione uma opção</option>
-<option value="familiar">Familiar</option>
-<option value="cuidador">Cuidador(a)</option>
-</select>
+    <div id="homeCaregiver" class="panel hidden">
+      <div class="area-banner orange">
+        <div class="emoji">🧡</div>
+        <div>
+          <h2>Área do cuidador</h2>
+          <p>Apresente sua experiência e deixe seu perfil disponível para famílias.</p>
+        </div>
+      </div>
+      <button class="btn btn-orange btn-wide" id="goProfile" type="button">Meu perfil profissional</button>
+    </div>
 
-<button id="createAccountBtn">Finalizar cadastro</button>
-<button id="backSignup" class="secondary">Voltar para entrar</button>
+    <div id="homeBoth" class="panel hidden">
+      <h2>Como deseja continuar?</h2>
+      <p class="lead">Escolha a área que deseja acessar.</p>
+      <div class="role-grid">
+        <button class="role-card family" id="homeChooseFamily" type="button">
+          <div class="role-icon">💚</div><h3>Sou familiar</h3>
+          <p>Encontrar cuidadores.</p>
+          <strong class="family-text">Acessar área familiar →</strong>
+        </button>
+        <button class="role-card caregiver" id="homeChooseCaregiver" type="button">
+          <div class="role-icon">🧡</div><h3>Sou cuidador(a)</h3>
+          <p>Gerenciar meu perfil.</p>
+          <strong class="caregiver-text">Acessar área cuidador →</strong>
+        </button>
+      </div>
+    </div>
+  </section>
 
-<div id="signupMessage"></div>
-</section>
+  <section id="profile" class="section panel hidden">
+    <div class="area-banner orange">
+      <div class="emoji">🧡</div>
+      <div>
+        <h2>Meu perfil profissional</h2>
+        <p>Conte às famílias sobre sua experiência e seus serviços.</p>
+      </div>
+    </div>
+    <div id="profileNotice" class="notice"></div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="profileName">Nome completo</label>
+        <input id="profileName" type="text" placeholder="Seu nome">
+      </div>
+      <div class="field">
+        <label for="profilePhone">Telefone / WhatsApp</label>
+        <input id="profilePhone" type="tel" placeholder="Seu telefone">
+      </div>
+      <div class="field">
+        <label for="profileCity">Cidade</label>
+        <input id="profileCity" type="text" placeholder="Sua cidade">
+      </div>
+      <div class="field">
+        <label for="profileState">Estado</label>
+        <input id="profileState" type="text" placeholder="Ex.: BA">
+      </div>
+      <div class="field full">
+        <label for="profileExperience">Experiência</label>
+        <textarea id="profileExperience" placeholder="Conte um pouco sobre sua experiência como cuidador(a)."></textarea>
+      </div>
+      <div class="field full">
+        <label for="profileServices">Serviços oferecidos</label>
+        <textarea id="profileServices" placeholder="Ex.: companhia, auxílio na rotina, acompanhamento..."></textarea>
+      </div>
+      <div class="field full">
+        <label for="profileAvailability">Disponibilidade</label>
+        <input id="profileAvailability" type="text" placeholder="Ex.: manhã, tarde, noite, finais de semana">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-orange" id="saveProfileBtn" type="button">Salvar meu perfil</button>
+      <button class="btn btn-light" id="backHomeProfile" type="button">Voltar</button>
+    </div>
+  </section>
 
-<!-- TELA INICIAL -->
-
-<section id="home" class="card hidden">
-<h2>Bem-vindo ao Cuidar+! 💚</h2>
-<p id="welcome"></p>
-
-<div class="choice">
-<h3>Sou familiar</h3>
-<p>Encontre cuidadores para quem você ama.</p>
-<button id="familyBtn">Encontrar cuidadores</button>
-</div>
-
-<div class="choice">
-<h3>Sou cuidador(a)</h3>
-<p>Cadastre suas informações e encontre oportunidades.</p>
-<button id="profileBtn">Meu perfil</button>
-</div>
-
-<button id="logoutBtn" class="secondary">Sair da conta</button>
-</section>
-
-<!-- PERFIL DO CUIDADOR -->
-
-<section id="profile" class="card hidden">
-<h2>Meu perfil de cuidador(a)</h2>
-<p>Preencha seus dados para aparecer na busca.</p>
-
-<input id="name" placeholder="Seu nome completo">
-<input id="phone" type="tel" placeholder="Seu telefone com DDD">
-<input id="city" placeholder="Sua cidade">
-<input id="state" placeholder="Seu estado">
-<input id="experience" placeholder="Sua experiência como cuidador(a)">
-<input id="services" placeholder="Quais serviços você oferece?">
-<input id="availability" placeholder="Sua disponibilidade de trabalho">
-
-<button id="saveProfile">Salvar meu perfil</button>
-<button class="secondary" id="backProfile">Voltar</button>
-
-<div id="profileMessage"></div>
-</section>
-
-<!-- BUSCA DE CUIDADORES -->
-
-<section id="search" class="card hidden">
-<h2>Encontrar cuidadores</h2>
-<p>Veja os profissionais cadastrados no Cuidar+.</p>
-
-<button id="loadCaregivers">Buscar cuidadores</button>
-<div id="caregiverList"></div>
-
-<button class="secondary" id="backSearch">Voltar</button>
-</section>
-
+  <section id="search" class="section panel hidden">
+    <div class="area-banner green">
+      <div class="emoji">💚</div>
+      <div>
+        <h2>Encontre cuidadores</h2>
+        <p>Veja os perfis profissionais disponíveis no Cuidar+.</p>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="searchCity">Cidade</label>
+        <input id="searchCity" type="text" placeholder="Digite a cidade">
+      </div>
+      <div class="field">
+        <label for="searchState">Estado</label>
+        <input id="searchState" type="text" placeholder="Ex.: BA">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-green" id="searchBtn" type="button">Buscar cuidadores</button>
+      <button class="btn btn-light" id="backHomeSearch" type="button">Voltar</button>
+    </div>
+    <div id="searchNotice" class="notice"></div>
+    <div id="searchResults" style="margin-top:20px"></div>
+  </section>
 </main>
 
+<footer>Cuidar+ · Cuidado e carinho para quem mais precisa.</footer>
+
 <script>
+const SUPABASE_URL = "https://kfbehttueqxveejlnehn.supabase.co";
+const SUPABASE_KEY = "sb_publishable_VrHPesvoe7yf0EpWrlMngQ_PlMUxVag";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const SUPABASE_URL='https://kfbehttueqxveejlnehn.supabase.co';
-const SUPABASE_KEY='sb_publishable_VrHPesvoe7yf0EpWrlMngQ_PlMUxVag';
+let currentUser = null;
+let currentProfile = null;
+let selectedSignupType = "";
 
-const client=window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
-);
+const $ = id => document.getElementById(id);
 
-const screens=['login','signup','home','profile','search'];
-let currentUser=null;
+function showNotice(id, message, type="error") {
+  const el = $(id);
+  el.textContent = message;
+  el.className = "notice show " + type;
+}
+function hideNotice(id) {
+  const el = $(id);
+  el.textContent = "";
+  el.className = "notice";
+}
+function showScreen(id) {
+  ["login","signup","home","profile","search"].forEach(name => {
+    $(name).classList.toggle("hidden", name !== id);
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function setSignupType(type) {
+  selectedSignupType = type;
+  $("signupType").value = type;
+  $("chooseFamily").style.outline = type === "familiar" ? "3px solid #14734f" : "none";
+  $("chooseCaregiver").style.outline = type === "cuidador" ? "3px solid #e87925" : "none";
+  $("createAccountBtn").className = "btn btn-wide " + (type === "cuidador" ? "btn-orange" : "btn-green");
+}
+function cleanText(value) {
+  return value == null ? "" : String(value);
+}
 
-function showScreen(id){
-screens.forEach(s=>{
-document.getElementById(s).classList.add('hidden');
+async function ensureBasicProfile(user) {
+  const meta = user.user_metadata || {};
+  const {data:existing,error:readError} = await supabaseClient
+    .from("profiles").select("*").eq("id",user.id).maybeSingle();
+
+  if (readError) throw readError;
+
+  if (!existing) {
+    const newProfile = {
+      id:user.id,
+      nome:meta.nome || "",
+      telefone:meta.telefone || "",
+      tipo:meta.tipo || "familiar"
+    };
+    const {data,error} = await supabaseClient
+      .from("profiles").insert(newProfile).select().single();
+    if (error) throw error;
+    return data;
+  }
+
+  const updates = {};
+  if (!existing.nome && meta.nome) updates.nome = meta.nome;
+  if (!existing.telefone && meta.telefone) updates.telefone = meta.telefone;
+  if (!existing.tipo && meta.tipo) updates.tipo = meta.tipo;
+
+  if (Object.keys(updates).length) {
+    const {data,error} = await supabaseClient
+      .from("profiles").update(updates).eq("id",user.id).select().single();
+    if (error) throw error;
+    return data;
+  }
+  return existing;
+}
+
+async function loadCurrentProfile() {
+  if (!currentUser) return null;
+  const {data,error} = await supabaseClient
+    .from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
+  if (error) throw error;
+  currentProfile = data;
+  return data;
+}
+
+async function showHome(user) {
+  currentUser = user;
+  try {
+    currentProfile = await ensureBasicProfile(user);
+    const name = currentProfile?.nome || user.user_metadata?.nome || "Olá";
+    $("welcomeTitle").textContent = "Olá, " + name + "!";
+
+    $("homeFamily").classList.add("hidden");
+    $("homeCaregiver").classList.add("hidden");
+    $("homeBoth").classList.add("hidden");
+
+    const type = currentProfile?.tipo || user.user_metadata?.tipo || "";
+    if (type === "familiar") $("homeFamily").classList.remove("hidden");
+    else if (type === "cuidador") $("homeCaregiver").classList.remove("hidden");
+    else $("homeBoth").classList.remove("hidden");
+
+    showScreen("home");
+  } catch (error) {
+    showNotice("authNotice","Não foi possível carregar seu perfil: " + error.message);
+    showScreen("login");
+  }
+}
+
+async function login() {
+  hideNotice("authNotice");
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  if (!email || !password) {
+    showNotice("authNotice","Digite seu e-mail e sua senha.");
+    return;
+  }
+  $("loginBtn").disabled = true;
+  $("loginBtn").textContent = "Entrando...";
+  const {data,error} = await supabaseClient.auth.signInWithPassword({email,password});
+  $("loginBtn").disabled = false;
+  $("loginBtn").textContent = "Entrar na minha conta";
+  if (error) {
+    showNotice("authNotice","Não foi possível entrar: " + error.message);
+    return;
+  }
+  await showHome(data.user);
+}
+
+async function createAccount() {
+  hideNotice("signupNotice");
+  const nome = $("signupName").value.trim();
+  const telefone = $("signupPhone").value.trim();
+  const email = $("signupEmail").value.trim();
+  const password = $("signupPassword").value;
+  const tipo = selectedSignupType;
+
+  if (!nome || !telefone || !email || !password || !tipo) {
+    showNotice("signupNotice","Preencha todos os campos e escolha se você é familiar ou cuidador(a).");
+    return;
+  }
+  if (password.length < 6) {
+    showNotice("signupNotice","A senha precisa ter pelo menos 6 caracteres.");
+    return;
+  }
+
+  $("createAccountBtn").disabled = true;
+  $("createAccountBtn").textContent = "Criando sua conta...";
+  const {data,error} = await supabaseClient.auth.signUp({
+    email,password,
+    options:{data:{nome,telefone,tipo}}
+  });
+  $("createAccountBtn").disabled = false;
+  $("createAccountBtn").textContent = "Finalizar cadastro";
+
+  if (error) {
+    showNotice("signupNotice","Não foi possível criar a conta: " + error.message);
+    return;
+  }
+
+  if (data.session && data.user) {
+    await showHome(data.user);
+  } else {
+    showNotice("signupNotice","Cadastro realizado! Verifique seu e-mail para confirmar a conta. Depois, volte e entre com sua senha.","success");
+  }
+}
+
+async function saveProfile() {
+  if (!currentUser) return;
+  hideNotice("profileNotice");
+  const payload = {
+    id:currentUser.id,
+    nome:$("profileName").value.trim(),
+    telefone:$("profilePhone").value.trim(),
+    tipo:"cuidador",
+    cidade:$("profileCity").value.trim(),
+    estado:$("profileState").value.trim(),
+    experiencia:$("profileExperience").value.trim(),
+    servicos:$("profileServices").value.trim(),
+    disponibilidade:$("profileAvailability").value.trim()
+  };
+
+  if (!payload.nome || !payload.telefone) {
+    showNotice("profileNotice","Informe seu nome e telefone.");
+    return;
+  }
+
+  $("saveProfileBtn").disabled = true;
+  $("saveProfileBtn").textContent = "Salvando...";
+  const {error} = await supabaseClient.from("profiles").upsert(payload,{onConflict:"id"});
+  $("saveProfileBtn").disabled = false;
+  $("saveProfileBtn").textContent = "Salvar meu perfil";
+
+  if (error) {
+    showNotice("profileNotice","Erro ao salvar o perfil: " + error.message);
+    return;
+  }
+  currentProfile = {...currentProfile,...payload};
+  showNotice("profileNotice","Seu perfil foi salvo com sucesso!","success");
+}
+
+async function openProfile() {
+  try {
+    await loadCurrentProfile();
+    const p = currentProfile || {};
+    $("profileName").value = p.nome || currentUser?.user_metadata?.nome || "";
+    $("profilePhone").value = p.telefone || currentUser?.user_metadata?.telefone || "";
+    $("profileCity").value = p.cidade || "";
+    $("profileState").value = p.estado || "";
+    $("profileExperience").value = p.experiencia || "";
+    $("profileServices").value = p.servicos || "";
+    $("profileAvailability").value = p.disponibilidade || "";
+    hideNotice("profileNotice");
+    showScreen("profile");
+  } catch (error) {
+    showScreen("profile");
+    showNotice("profileNotice","Não foi possível carregar seu perfil: " + error.message);
+  }
+}
+
+function addResultCard(profile) {
+  const card = document.createElement("article");
+  card.className = "result-card";
+
+  const name = document.createElement("h3");
+  name.textContent = profile.nome || "Cuidador(a)";
+  card.appendChild(name);
+
+  const location = document.createElement("p");
+  location.textContent = [profile.cidade,profile.estado].filter(Boolean).join(" - ") || "Localização não informada";
+  card.appendChild(location);
+
+  if (profile.experiencia) {
+    const exp = document.createElement("p");
+    exp.textContent = "Experiência: " + profile.experiencia;
+    card.appendChild(exp);
+  }
+  if (profile.servicos) {
+    const services = document.createElement("p");
+    services.textContent = "Serviços: " + profile.servicos;
+    card.appendChild(services);
+  }
+  if (profile.disponibilidade) {
+    const availability = document.createElement("p");
+    availability.textContent = "Disponibilidade: " + profile.disponibilidade;
+    card.appendChild(availability);
+  }
+  if (profile.telefone) {
+    const phone = document.createElement("p");
+    phone.textContent = "Telefone: " + profile.telefone;
+    card.appendChild(phone);
+  }
+  const tag = document.createElement("span");
+  tag.className = "pill";
+  tag.textContent = "Perfil de cuidador";
+  card.appendChild(tag);
+
+  $("searchResults").appendChild(card);
+}
+
+async function searchCaregivers() {
+  hideNotice("searchNotice");
+  $("searchResults").replaceChildren();
+  const city = $("searchCity").value.trim();
+  const state = $("searchState").value.trim();
+
+  let query = supabaseClient.from("profiles").select("*").eq("tipo","cuidador");
+  if (city) query = query.ilike("cidade","%" + city + "%");
+  if (state) query = query.ilike("estado","%" + state + "%");
+
+  $("searchBtn").disabled = true;
+  $("searchBtn").textContent = "Buscando...";
+  const {data,error} = await query.order("created_at",{ascending:false});
+  $("searchBtn").disabled = false;
+  $("searchBtn").textContent = "Buscar cuidadores";
+
+  if (error) {
+    showNotice("searchNotice","Não foi possível realizar a busca: " + error.message);
+    return;
+  }
+  if (!data || !data.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "Nenhum cuidador encontrado com esses filtros. Tente outra cidade ou estado.";
+    $("searchResults").appendChild(empty);
+    return;
+  }
+  data.forEach(addResultCard);
+}
+
+async function logout() {
+  const {error} = await supabaseClient.auth.signOut();
+  if (error) {
+    alert("Não foi possível sair: " + error.message);
+    return;
+  }
+  currentUser = null;
+  currentProfile = null;
+  showScreen("login");
+}
+
+$("loginBtn").addEventListener("click",login);
+$("signupBtn").addEventListener("click",() => {
+  hideNotice("signupNotice");
+  showScreen("signup");
 });
-document.getElementById(id).classList.remove('hidden');
-}
-
-function showMessage(id,text){
-document.getElementById(id).textContent=text;
-}
-
-function showHome(user){
-currentUser=user;
-document.getElementById('welcome').textContent=
-'Conta conectada: '+(user.email||'usuário');
-showScreen('home');
-}
-
-// GARANTIR PERFIL BÁSICO NO BANCO
-
-async function ensureBasicProfile(user){
-
-const metadata=user.user_metadata||{};
-
-const nome=metadata.nome||'';
-const telefone=metadata.telefone||'';
-const tipo=metadata.tipo||'';
-
-const {data,error}=await client
-.from('profiles')
-.select('id')
-.eq('id',user.id)
-.maybeSingle();
-
-if(error){
-return error;
-}
-
-if(data){
-const {error:updateError}=await client
-.from('profiles')
-.update({
-nome:nome||undefined,
-telefone:telefone||undefined,
-tipo:tipo||undefined
-})
-.eq('id',user.id);
-
-return updateError;
-}
-
-const {error:insertError}=await client
-.from('profiles')
-.insert({
-id:user.id,
-nome:nome,
-telefone:telefone,
-tipo:tipo
-});
-
-return insertError;
-}
-
-// ENTRAR
-
-document.getElementById('loginBtn').onclick=async()=>{
-
-showMessage('message','Entrando...');
-
-const email=document.getElementById('email').value.trim();
-const password=document.getElementById('password').value;
-
-if(!email||!password){
-showMessage('message','Informe seu e-mail e sua senha.');
-return;
-}
-
-const {data,error}=await client.auth.signInWithPassword({
-email,password
-});
-
-if(error){
-showMessage('message',error.message);
-return;
-}
-
-const profileError=await ensureBasicProfile(data.user);
-
-if(profileError){
-showMessage('message',
-'Login realizado, mas houve um problema ao atualizar o perfil: '+profileError.message);
-return;
-}
-
-showHome(data.user);
-};
-
-// ABRIR TELA DE CADASTRO
-
-document.getElementById('signupBtn').onclick=()=>{
-showMessage('signupMessage','');
-showScreen('signup');
-};
-
-// CRIAR CONTA
-
-document.getElementById('createAccountBtn').onclick=async()=>{
-
-const nome=document.getElementById('signupName').value.trim();
-const telefone=document.getElementById('signupPhone').value.trim();
-const email=document.getElementById('signupEmail').value.trim();
-const password=document.getElementById('signupPassword').value;
-const tipo=document.getElementById('signupType').value;
-
-if(!nome||!telefone||!email||!password||!tipo){
-showMessage('signupMessage',
-'Preencha todos os campos para continuar.');
-return;
-}
-
-if(password.length<6){
-showMessage('signupMessage',
-'A senha precisa ter pelo menos 6 caracteres.');
-return;
-}
-
-showMessage('signupMessage','Criando sua conta...');
-
-const {data,error}=await client.auth.signUp({
-email:email,
-password:password,
-options:{
-data:{
-nome:nome,
-telefone:telefone,
-tipo:tipo
-}
-}
-});
-
-if(error){
-showMessage('signupMessage',
-'Erro ao criar conta: '+error.message);
-return;
-}
-
-if(data.session&&data.user){
-
-const profileError=await ensureBasicProfile(data.user);
-
-if(profileError){
-showMessage('signupMessage',
-'Conta criada, mas houve um problema ao salvar o perfil: '+profileError.message);
-return;
-}
-
-showHome(data.user);
-
-}else{
-
-document.getElementById('email').value=email;
-document.getElementById('password').value='';
-
-showMessage('signupMessage',
-'Conta criada! Verifique seu e-mail para confirmar o cadastro. Depois volte à tela de entrada e faça login.');
-
-}
-};
-
-// VOLTAR DO CADASTRO
-
-document.getElementById('backSignup').onclick=()=>{
-showScreen('login');
-};
-
-// ABRIR PERFIL E CARREGAR DADOS
-
-document.getElementById('profileBtn').onclick=async()=>{
-
-if(!currentUser)return;
-
-showScreen('profile');
-showMessage('profileMessage','Carregando perfil...');
-
-const {data,error}=await client
-.from('profiles')
-.select('nome,telefone,cidade,estado,experiencia,servicos,disponibilidade')
-.eq('id',currentUser.id)
-.maybeSingle();
-
-if(error){
-showMessage('profileMessage',
-'Não foi possível carregar: '+error.message);
-return;
-}
-
-if(data){
-document.getElementById('name').value=data.nome||'';
-document.getElementById('phone').value=data.telefone||'';
-document.getElementById('city').value=data.cidade||'';
-document.getElementById('state').value=data.estado||'';
-document.getElementById('experience').value=data.experiencia||'';
-document.getElementById('services').value=data.servicos||'';
-document.getElementById('availability').value=data.disponibilidade||'';
-}
-
-showMessage('profileMessage','Perfil carregado.');
-};
-
-// SALVAR PERFIL COMPLETO
-
-document.getElementById('saveProfile').onclick=async()=>{
-
-if(!currentUser)return;
-
-const nome=document.getElementById('name').value.trim();
-const telefone=document.getElementById('phone').value.trim();
-const cidade=document.getElementById('city').value.trim();
-const estado=document.getElementById('state').value.trim();
-const experiencia=document.getElementById('experience').value.trim();
-const servicos=document.getElementById('services').value.trim();
-const disponibilidade=document.getElementById('availability').value.trim();
-
-if(!nome||!telefone){
-showMessage('profileMessage',
-'Preencha seu nome e telefone.');
-return;
-}
-
-showMessage('profileMessage','Salvando seu perfil...');
-
-const {error}=await client
-.from('profiles')
-.upsert({
-id:currentUser.id,
-nome:nome,
-telefone:telefone,
-cidade:cidade,
-estado:estado,
-experiencia:experiencia,
-servicos:servicos,
-disponibilidade:disponibilidade,
-tipo:'cuidador'
-},{onConflict:'id'});
-
-if(error){
-showMessage('profileMessage',
-'Erro ao salvar: '+error.message);
-return;
-}
-
-showMessage('profileMessage',
-'Perfil completo salvo com sucesso! 💚');
-};
-
-// BUSCAR CUIDADORES
-
-document.getElementById('familyBtn').onclick=()=>{
-showScreen('search');
-};
-
-document.getElementById('loadCaregivers').onclick=async()=>{
-
-const list=document.getElementById('caregiverList');
-
-list.textContent='Buscando cuidadores...';
-
-const {data,error}=await client
-.from('profiles')
-.select('nome,telefone,cidade,estado,experiencia,servicos,disponibilidade')
-.eq('tipo','cuidador');
-
-if(error){
-list.textContent='Não foi possível buscar: '+error.message;
-return;
-}
-
-list.innerHTML='';
-
-if(!data||data.length===0){
-list.textContent='Ainda não há cuidadores cadastrados.';
-return;
-}
-
-data.forEach(person=>{
-
-const item=document.createElement('div');
-item.className='caregiver';
-
-const name=document.createElement('strong');
-name.textContent=person.nome||'Cuidador(a)';
-
-const phone=document.createElement('p');
-phone.textContent='Telefone: '+(person.telefone||'Não informado');
-
-const location=document.createElement('p');
-location.textContent='Localização: '+
-(person.cidade||'')+' - '+(person.estado||'');
-
-const experience=document.createElement('p');
-experience.textContent='Experiência: '+
-(person.experiencia||'Não informado');
-
-const services=document.createElement('p');
-services.textContent='Serviços: '+
-(person.servicos||'Não informado');
-
-const availability=document.createElement('p');
-availability.textContent='Disponibilidade: '+
-(person.disponibilidade||'Não informado');
-
-item.append(
-name,phone,location,experience,services,availability
-);
-
-list.appendChild(item);
-
-});
-};
-
-// NAVEGAÇÃO
-
-document.getElementById('backProfile').onclick=()=>{
-showScreen('home');
-};
-
-document.getElementById('backSearch').onclick=()=>{
-showScreen('home');
-};
-
-// SAIR
-
-document.getElementById('logoutBtn').onclick=async()=>{
-
-await client.auth.signOut();
-
-currentUser=null;
-showScreen('login');
-
-};
-
-// RESTAURAR SESSÃO
-
-client.auth.onAuthStateChange((event,session)=>{
-
-if(session&&session.user){
-showHome(session.user);
-}else{
-currentUser=null;
-showScreen('login');
-}
-
+$("backLogin").addEventListener("click",() => showScreen("login"));
+$("chooseFamily").addEventListener("click",() => setSignupType("familiar"));
+$("chooseCaregiver").addEventListener("click",() => setSignupType("cuidador"));
+$("createAccountBtn").addEventListener("click",createAccount);
+$("logoutBtn").addEventListener("click",logout);
+$("goProfile").addEventListener("click",openProfile);
+$("goSearch").addEventListener("click",() => showScreen("search"));
+$("homeChooseFamily").addEventListener("click",() => showScreen("search"));
+$("homeChooseCaregiver").addEventListener("click",openProfile);
+$("saveProfileBtn").addEventListener("click",saveProfile);
+$("searchBtn").addEventListener("click",searchCaregivers);
+$("backHomeProfile").addEventListener("click",() => showScreen("home"));
+$("backHomeSearch").addEventListener("click",() => showScreen("home"));
+
+supabaseClient.auth.onAuthStateChange((event,session) => {
+  if (event === "SIGNED_OUT") {
+    currentUser = null;
+    currentProfile = null;
+    showScreen("login");
+  }
 });
 
-client.auth.getSession().then(({data})=>{
-
-if(data.session){
-showHome(data.session.user);
-}
-
-});
-
+(async function init() {
+  const {data,error} = await supabaseClient.auth.getSession();
+  if (error) {
+    showNotice("authNotice","Não foi possível verificar sua sessão: " + error.message);
+    return;
+  }
+  if (data.session?.user) await showHome(data.session.user);
+  else showScreen("login");
+})();
 </script>
 </body>
 </html>
